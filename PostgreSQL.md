@@ -115,6 +115,31 @@ OGo=> SELECT * FROM staff;
 (5 rows)
 ```
 
+
+## Linking other containers to the DB container
+
+E.g. an OGo container:
+```
+docker run -it --rm \
+  --name OGoDev  \
+  --link PG:PG   \
+  -p 12000:12000 \
+  -v "/Users/helge/dev/OpenGroupware:/src" \
+  helje5/gnustep-base-devsetup:0.1.0 \
+  bash
+```
+Use the `--link` to expose the DB container named
+`PG` to the other container. It will be reachable
+as host `PG`, e.g. for a connection dictionary
+like this:
+```
+defaults write NSGlobalDomain \
+  LSConnectionDictionary \
+  '{databaseName=OGo;hostName=PG;port=5432;userName=OGo;password=...;}'
+```
+
+
+
 ## macOS / Homebrew Notes
 
 Looks like installing modern PG's using Homebrew doesn't 
