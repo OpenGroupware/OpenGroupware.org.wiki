@@ -122,7 +122,7 @@ defaults write ogo-webui-5.5 WOPidFile /tmp/ogo.pid
 defaults write ogo-webui-5.5 WOPort "localhost:12000"
 defaults write ogo-webui-5.5 NGBundlePath \
   "/usr/local/lib/GNUstep/Bundles:/usr/local/lib/GNUstep/Models-5.5:/usr/local/lib/GNUstep/WOxElemBuilders-4.9:/usr/local/lib/GNUstep/WebUI-5.5"
-defaults write NSGlobalDomain LSConnectionDictionary '{databaseName=OGo;hostName=PG;port=5432;userName=OGo;password=7jashjk262;}'
+defaults write NSGlobalDomain LSConnectionDictionary '{databaseName=OGo;hostName=PG;port=5432;userName=OGo;password=...;}'
 
 # Start the daemon:
 /usr/local/bin/ogo-webui-5.5
