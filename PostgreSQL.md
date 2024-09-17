@@ -115,7 +115,26 @@ OGo=> SELECT * FROM staff;
 (5 rows)
 ```
 
+## macOS / Homebrew Notes
+
+Looks like installing modern PG's using Homebrew doesn't 
+install links to `psql` and such anymore.
+
+This seems to do the trick:
+```
+brew install postgresql@16
+brew link --force libpq
+```
+
+Using the PostgreSQL.app also works.
+
+But since the deployment is most likely to happen on
+Linux, using the Docker setup is probably best.
+
 
 ## Links
 
 - https://hub.docker.com/_/postgres/
+- https://www.cybertec-postgresql.com/en/error-permission-denied-schema-public/
+- https://www.postgresql.org/docs/current/sql-grant.html
+- https://www.postgresql.org/docs/current/ddl-priv.html
