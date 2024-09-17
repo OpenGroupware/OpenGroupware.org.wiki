@@ -1,4 +1,23 @@
-# UserDefaults for OGo
+UserDefaults are a configuration mechanism used by OGo/SOPE
+that is part of the Objective-C `Foundation` library (e.g.
+gnustep-base, libFoundation or the Apple Foundation).
+
+They can be written in a persistent way using the `defaults` 
+tool, like:
+```
+defaults write NSGlobalDomain WOUseWatchDog NO
+```
+or specified as transient arguments, like:
+```
+ogo-webui-5.5 -WOUseWatchDog NO
+```
+They are scoped using "domains", e.g. `NSGlobalDomain` applies 
+to all processes. But settings can also be written on a per
+program basis, like:
+```
+defaults write ogo-webui-5.5 WOUseWatchDog NO
+```
+
 
 ## WatchDog
 
@@ -67,6 +86,39 @@ bundle discovery and manages dependencies between them.
 
 - `ProfileByteBufferEnabled`
 
+
+## TODO
+
+- `skyrix_id` (e.g. `"OGo@power1"`)
+- `LSAttachmentPath` (e.g. `"/Users/helge/Library/OGoDocs"`)
+  - this is where blobs are stored, directory has to exist
+  - should be mapped to a volume w/ running in a Docker
+- `LSNewsImagesPath ` (e.g. `"/Users/helge/Library/OGoNews"`)
+  - similar to the `LSAttachmentPath`, just for the news app
+- `WOHttpAllowHost` - array of hosts that are allowed to connect
+  - '(shire.in.skyrix.com, groove.in.skyrix.com, 127.0.0.1, localhost, power1 )'
+- `scheduler_participantRolesEnabled` - `YES`
+  - I think this is stuff like `ORGANIZER` vs `ATTENDEE`
+  - TODO: figure out what this affects
+- `OGoMinimumActiveSessionCount` `YES`
+  - TODO: check what this does
+- `WOMinimumActiveSessionCount` `0`
+  - TODO: check what this does
+- `OGoObjectLinkTypeMap` - a dictionary that maps labels to WOComponent's
+  - e.g.: `{ CustomerOf = OGoPersonLinkEditor; Mother = OGoPersonLinkEditor; }`
+  - in OGo all objects can be linked (a special form of an
+    extended attribute) and those components are used to
+    create the links
+- `ImapLogEnabled` `NO`
+- `MailConfigEnabled` `YES`
+  - whether to enable the Postfix(?) config panels
+- `SkyShowPageTimings` `YES`
+  - I think this shows the rendering performance in
+    a footer of the web frontend
+- `WOHttpTransactionUseSimpleParser` `YES`
+  - used by ZideStore
+  - TODO: check what the difference is, might not be
+    necessary anymore
 
 
 ## Links
