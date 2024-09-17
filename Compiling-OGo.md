@@ -70,3 +70,60 @@ RUN chmod -R g+w /usr/share/GNUstep
 USER developer
 WORKDIR /home/developer
 ```
+
+
+## Building SOPE & OGo in Docker
+
+WIP. Ideally we want to dockerize that, so that it
+can be run as a public image.
+
+```
+docker run -it --rm \
+  --name OGoDev  \
+  --link PG:PG   \
+  -p 12000:12000 \
+  -v "/Users/helge/dev/OpenGroupware:/src" \
+  helje5/gnustep-base-devsetup:0.1.0 \
+  bash
+
+cd /src/SOPE
+./configure \
+  --with-gnustep  \
+  --enable-debug  \
+  --disable-strip \
+  --enable-xml    \
+  --enable-postgresql \
+  --enable-openldap   \
+  --with-ssl=ssl 
+make -j 8
+make install
+
+cd /src/OpenGroupware.org/
+./configure \
+  --with-gnustep \
+  --gsmake=/usr/share/GNUstep/Makefiles \
+  --enable-debug \
+  --disable-strip
+make -j 8
+make install
+```
+
+## Running it
+
+WIP. Ideally we want to dockerize that, so that it
+can be run as a public image.
+
+```
+source /usr/share/GNUstep/Makefiles/GNUstep.sh
+defaults write ogo-webui-5.5 WOLogFile -
+defaults write ogo-webui-5.5 WONoDetach YES
+defaults write ogo-webui-5.5 WOUseWatchDog NO
+defaults write ogo-webui-5.5 WOPidFile /tmp/ogo.pid
+defaults write ogo-webui-5.5 WOPort "localhost:12000"
+defaults write ogo-webui-5.5 NGBundlePath \
+  "/usr/local/lib/GNUstep/Bundles:/usr/local/lib/GNUstep/Models-5.5:/usr/local/lib/GNUstep/WOxElemBuilders-4.9:/usr/local/lib/GNUstep/WebUI-5.5"
+defaults write NSGlobalDomain LSConnectionDictionary '{databaseName=OGo;hostName=PG;port=5432;userName=OGo;password=7jashjk262;}'
+
+# Start the daemon:
+/usr/local/bin/ogo-webui-5.5
+```
