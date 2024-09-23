@@ -119,6 +119,8 @@ bundle discovery and manages dependencies between them.
   - used by ZideStore
   - TODO: check what the difference is, might not be
     necessary anymore
+- `SkyDockablePagesOrdering` (array of strings)
+  - Apparently one can put projects into the dock?
 
 
 ## Links
