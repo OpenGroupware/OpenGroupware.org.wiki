@@ -102,6 +102,32 @@ bundle discovery and manages dependencies between them.
   - TODO: check what the difference is, might not be
     necessary anymore
 
+## `WOComponent`
+
+- `WODebugComponentAwake`
+- `WODebugTakeValues`
+- `WOCoreOnAwakeComponentInCtxDealloc`
+
+## `WOApplication`
+
+- `WOProjectDirectory` ("rapid turn-around path")
+- `WOApplicationSuffix`
+- `WOProfileApplication`
+- `WOPageCacheSize`
+- `WOPermanentPageCacheSize`
+- `WOPageRefreshOnBacktrack`
+- `WOExpirationTimeInterval`
+- `WOLogDefaultsOnStartup`
+
+## `WOSession`
+
+- `WOProfileComponents`
+- `WOLogPageCache`
+- `WORunMultithreaded`
+- `WODefaultLanguages`
+
+
+
 
 ## TODO
 
