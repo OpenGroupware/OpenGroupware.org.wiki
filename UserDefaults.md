@@ -118,6 +118,16 @@ bundle discovery and manages dependencies between them.
 - `WOPageRefreshOnBacktrack`
 - `WOExpirationTimeInterval`
 - `WOLogDefaultsOnStartup`
+- `WOComponentRequestHandlerKey`    (string)
+- `WODirectActionRequestHandlerKey` (string)
+- `WOResourceRequestHandlerKey`     (string)
+- `WODefaultSessionTimeOut`
+- `WOCachingEnabled`    (bool)
+- `WODebuggingEnabled`  (bool)
+- `WOCGIAdaptorURL`     (string)
+- `WOAutoOpenInBrowser` (bool)
+- `WOApplicationBaseURL`
+- `WOFrameworksBaseURL`
 
 ## `WOSession`
 
