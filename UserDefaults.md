@@ -121,6 +121,9 @@ bundle discovery and manages dependencies between them.
     necessary anymore
 - `SkyDockablePagesOrdering` (array of strings)
   - Apparently one can put projects into the dock?
+- `SkyDockLogo`
+- `SkyDockLogoLink`
+- `SkyDockLogoMenuAlignment` (gets lowercased)
 
 
 ## Links
