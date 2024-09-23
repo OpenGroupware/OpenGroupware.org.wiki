@@ -91,6 +91,18 @@ bundle discovery and manages dependencies between them.
 - `ProfileByteBufferEnabled`
 
 
+## HTTP Adapter
+
+- `WOCoreOnHTTPAdaptorException`   (bool)
+- `WOHTTPAdaptorCapitalizeHeaders` (bool)
+- `WOHttpAdaptor_LogStream`        (bool)
+- `WOAdaptorLogPath` (string)
+- `WOHttpTransactionUseSimpleParser` (bool, e.g. `YES`)
+  - used by ZideStore
+  - TODO: check what the difference is, might not be
+    necessary anymore
+
+
 ## TODO
 
 - `skyrix_id` (e.g. `"OGo@power1"`)
@@ -119,10 +131,6 @@ bundle discovery and manages dependencies between them.
 - `SkyShowPageTimings` `YES`
   - I think this shows the rendering performance in
     a footer of the web frontend
-- `WOHttpTransactionUseSimpleParser` `YES`
-  - used by ZideStore
-  - TODO: check what the difference is, might not be
-    necessary anymore
 - `SkyDockablePagesOrdering` (array of strings)
   - Apparently one can put projects into the dock?
 - `SkyDockLogo`
