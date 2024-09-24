@@ -172,7 +172,7 @@ bundle discovery and manages dependencies between them.
 - `SkyDockLogo`
 - `SkyDockLogoLink`
 - `SkyDockLogoMenuAlignment` (gets lowercased)
-
+- `OGoStringTableManagerDebugEnabled` (bool)
 
 
 ## BaseUI
