@@ -21,6 +21,15 @@ defaults write ogo-webui-5.5 WOUseWatchDog NO
 The "default" defaults are often in the `Defaults.plist` file
 contained in bundles. E.g. `BaseUI/Defaults.plist`.
 
+## Shortcuts
+
+OGoWebUI has `-s`, `-sa` shortcuts:
+```
+  if ([[ud objectForKey:@"s"] boolValue])
+    [sn enableAdaptorDebugging];
+  if ([[ud objectForKey:@"sa"] boolValue])
+    [LSBaseCommand setDebuggingEnabled:YES];
+```
 
 
 ## WatchDog
@@ -174,6 +183,9 @@ bundle discovery and manages dependencies between them.
 - `SkyDockLogoMenuAlignment` (gets lowercased)
 - `OGoStringTableManagerDebugEnabled` (bool)
 - `PGDebugEnabled` (bool)
+- `LSSessionChannelTimeOut` (default 300, seconds)
+- `SkyCommandProfileFilename` (filename, can write command performances)
+- `LSDebuggingEnabled` (bool)
 
 
 ## BaseUI
