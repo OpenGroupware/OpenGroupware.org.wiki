@@ -186,6 +186,7 @@ bundle discovery and manages dependencies between them.
 - `LSSessionChannelTimeOut` (default 300, seconds)
 - `SkyCommandProfileFilename` (filename, can write command performances)
 - `LSDebuggingEnabled` (bool)
+- `OGoExtendedAptAttributes`
 
 
 ## BaseUI
