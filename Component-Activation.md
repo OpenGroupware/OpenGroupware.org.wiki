@@ -23,6 +23,7 @@ There are various command "verbs" (do not confuse them with "commands" in Logic)
 - `mailview`
 - `htmlMail`
 - `textMail`
+- `link-inline-preview`
 
 The lookup is done using the [[BundleManager]] and declare like this in the `bundle-info.plist` of an NSBundle:
 ```plist
