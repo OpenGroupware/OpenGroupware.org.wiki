@@ -46,3 +46,19 @@ The lookup is done using the [[BundleManager]] and declare like this in the `bun
       { verb = move;     type = "eo/date"; component = LSWAppointmentMove; },
 ...
 ```
+
+### Called Site
+
+Looks like the components get sent this:
+```objc
+- (BOOL)prepareForActivationCommand:(NSString *)_command
+  type:(NGMimeType *)_type
+  configuration:(NSDictionary *)_cfg
+```
+Which e.g. is implemented in `OGoEditorPage`, and enhanced, e.g. it adds
+```objc
+- (BOOL)prepareForNewCommand:(NSString *)_command
+  type:(NGMimeType *)_type
+  configuration:(NSDictionary *)_cmdCfg
+```
+e.g. implemented in `LSWAppointmentEditor`.
