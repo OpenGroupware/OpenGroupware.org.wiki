@@ -35,3 +35,9 @@ Alias /OpenGroupware55.woa/WebServerResources/ \
 ```
 
 Test: http://localhost:12000/OpenGroupware55.woa/WebServerResources/English.lproj/OGo.css
+
+
+
+## Links
+
+- old Apache 1.3 OGo docs w/ mod_ngobjweb: http://www.opengroupware.org/en/install/apache13.html
