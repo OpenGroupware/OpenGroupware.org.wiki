@@ -27,9 +27,7 @@ There are various command "verbs" (do not confuse them with "commands" in Logic)
 
 The lookup is done using the [[BundleManager]] and declare like this in the `bundle-info.plist` of an NSBundle:
 ```plist
-...
   provides = {
-...
     LSWCommands = (
       { 
         verb      = view;
