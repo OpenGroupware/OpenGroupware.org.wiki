@@ -59,6 +59,13 @@ Headers (w/ the Apache API they used):
 - `x-webobjects-clients-cert`: `apr_table_get(env, "SSL_CLIENT_CERT")`
 - `x-webobjects-https-keysize`: `apr_table_get(env, "SSL_CIPHER_USEKEYSIZE")`
 
+### Module Configurations Commands
+
+- `SetAppPort` "the path of the Unix domain address to use (eg /tmp/.OGo)"
+- `SetAppPrefix` "any prefix that is before the app name (eg /MyDir with /MyDir/MyApp.woa)"
+- `SetSNSPort` (for snsd, proprietary, "the path of the Unix domain address to use (eg /tmp/.snsd)")
+- `SNSUseHTTP` "use HTTP protocol to query snsd (on,off)
+
 
 ## Links
 
