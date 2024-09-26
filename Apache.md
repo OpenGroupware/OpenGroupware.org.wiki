@@ -10,6 +10,7 @@ a2enmod proxy
 a2enmod proxy_http
 a2enmod proxy_balancer
 a2enmod lbmethod_byrequests
+a2enmod headers
 ```
 
 This can be used to validate configs etc, Apache is not running as a service in Docker!
@@ -38,6 +39,23 @@ Alias /OpenGroupware55.woa/WebServerResources/ \
 
 Test: http://localhost:12000/OpenGroupware55.woa/WebServerResources/English.lproj/OGo.css
 
+
+## Load Balancing
+
+WIP
+```
+     RequestHeader add x-webobjects-server-protocol http
+     RequestHeader add x-webobjects-server-url  http://localhost:12000
+     RequestHeader add x-webobjects-server-port 12000
+     RequestHeader add x-webobjects-server-name localhost
+    <Proxy balancer://mycluster>
+        BalancerMember http://localhost:12001
+    </Proxy>
+    ProxyPass        /OpenGroupware balancer://mycluster/OpenGroupware
+    ProxyPassReverse /OpenGroupware balancer://mycluster/OpenGroupware
+    ProxyPass        /ogo-webui-5.woa/ balancer://mycluster/ogo-webui-5.woa/
+    ProxyPassReverse /ogo-webui-5.woa/ balancer://mycluster/ogo-webui-5.woa/
+```
 
 
 ## mod_ngobjweb
