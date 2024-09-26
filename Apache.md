@@ -7,7 +7,8 @@ apt-get -y -qq install \
   apache2-data \
   apache2-utils
 a2enmod proxy
-a2enmod proxy_http  
+a2enmod proxy_http
+a2enmod proxy_balancer
 ```
 
 This can be used to validate configs etc, Apache is not running as a service in Docker!
