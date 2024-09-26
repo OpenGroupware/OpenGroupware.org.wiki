@@ -187,6 +187,14 @@ bundle discovery and manages dependencies between them.
 - `SkyCommandProfileFilename` (filename, can write command performances)
 - `LSDebuggingEnabled` (bool)
 - `OGoExtendedAptAttributes`
+- `LSPageRefreshOnBacktrack ` (YES)
+  - I think this sets a cache header so that the page is refreshed if the user presses back?
+- `LSLoginPageExpireTimeout ` (1200)
+- `SkyLogoutURL`
+- `OGoLogNotifications`      (bool)
+- `LSCoreOnCommandException` (bool)
+- `WOUseGlobalCookiePath`
+- `LSTimeZones` (array of tz IDs, e.g. `( CET, GMT )`)
 
 
 ## BaseUI
