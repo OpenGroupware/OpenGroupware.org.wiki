@@ -48,9 +48,10 @@ WIP
     RequestHeader add x-webobjects-server-url  http://localhost:12000
     RequestHeader add x-webobjects-server-port 12000
     RequestHeader add x-webobjects-server-name localhost
+    Header add Set-Cookie "OGOROUTEID=.%{BALANCER_WORKER_ROUTE}e; path=/" env=BALANCER_ROUTE_CHANGED
     <Proxy balancer://mycluster>
-        BalancerMember http://localhost:12001
-        ProxySet stickysession
+        BalancerMember http://localhost:12001 route=1
+        ProxySet stickysession=OGOROUTEID
     </Proxy>
     ProxyPass        /OpenGroupware       balancer://mycluster/OpenGroupware
     ProxyPassReverse /OpenGroupware       balancer://mycluster/OpenGroupware
