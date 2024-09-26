@@ -50,6 +50,7 @@ WIP
     RequestHeader add x-webobjects-server-name localhost
     <Proxy balancer://mycluster>
         BalancerMember http://localhost:12001
+        ProxySet stickysession
     </Proxy>
     ProxyPass        /OpenGroupware       balancer://mycluster/OpenGroupware
     ProxyPassReverse /OpenGroupware       balancer://mycluster/OpenGroupware
