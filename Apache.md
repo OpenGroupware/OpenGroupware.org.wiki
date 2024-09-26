@@ -44,17 +44,19 @@ Test: http://localhost:12000/OpenGroupware55.woa/WebServerResources/English.lpro
 
 WIP
 ```
-     RequestHeader add x-webobjects-server-protocol http
-     RequestHeader add x-webobjects-server-url  http://localhost:12000
-     RequestHeader add x-webobjects-server-port 12000
-     RequestHeader add x-webobjects-server-name localhost
+    RequestHeader add x-webobjects-server-protocol http
+    RequestHeader add x-webobjects-server-url  http://localhost:12000
+    RequestHeader add x-webobjects-server-port 12000
+    RequestHeader add x-webobjects-server-name localhost
     <Proxy balancer://mycluster>
         BalancerMember http://localhost:12001
     </Proxy>
-    ProxyPass        /OpenGroupware balancer://mycluster/OpenGroupware
-    ProxyPassReverse /OpenGroupware balancer://mycluster/OpenGroupware
-    ProxyPass        /ogo-webui-5.woa/ balancer://mycluster/ogo-webui-5.woa/
-    ProxyPassReverse /ogo-webui-5.woa/ balancer://mycluster/ogo-webui-5.woa/
+    ProxyPass        /OpenGroupware   balancer://mycluster/OpenGroupware
+    ProxyPassReverse /OpenGroupware   balancer://mycluster/OpenGroupware
+    ProxyPass        /ogo-webui-5     balancer://mycluster/ogo-webui-5
+    ProxyPassReverse /ogo-webui-5     balancer://mycluster/ogo-webui-5
+    ProxyPass        /ogo-webui-5.woa balancer://mycluster/ogo-webui-5.woa
+    ProxyPassReverse /ogo-webui-5.woa balancer://mycluster/ogo-webui-5.woa
 ```
 
 
