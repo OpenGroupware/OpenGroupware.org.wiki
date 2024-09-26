@@ -9,6 +9,7 @@ apt-get -y -qq install \
 a2enmod proxy
 a2enmod proxy_http
 a2enmod proxy_balancer
+a2enmod lbmethod_byrequests
 ```
 
 This can be used to validate configs etc, Apache is not running as a service in Docker!
