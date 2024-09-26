@@ -40,6 +40,26 @@ Test: http://localhost:12000/OpenGroupware55.woa/WebServerResources/English.lpro
 
 
 
+## mod_ngobjweb
+
+That is an own proxy module, but it shouldn't be required anymore w/ mod_proxy/mod_balancer and the improved HTTP backend of gstep-base/SOPE.
+
+It was setting some special "WebObjects" request headers, which might be useful to emulate in mod_proxy (via e.g. `RequestHeader add x-webobjects-server-protocol https`).
+
+Headers (w/ the Apache API they used):
+- `x-webobjects-server-protocol`, `r->protocol`: `http`/`https`
+- `x-webobjects-remote-addr`: `r->connection->remote_ip`
+- `x-webobjects-remote-host`: `r->connection->remote_host`, ip as fallback
+- `x-webobjects-auth-type`: `r->ap_auth_type`
+- `x-webobjects-adaptor-prefix`: mod_ngobjweb configuration (appPrefix)
+- `x-webobjects-server-name`
+- `x-webobjects-server-port`: `r->server->port`
+- `x-webobjects-server-url`: `ap_http_method(r)`, `r->server->server_hostname`, `r->server->port`
+- `x-webobjects-https-enabled`: `apr_table_get(env, "HTTPS")`
+- `x-webobjects-clients-cert`: `apr_table_get(env, "SSL_CLIENT_CERT")`
+- `x-webobjects-https-keysize`: `apr_table_get(env, "SSL_CIPHER_USEKEYSIZE")`
+
+
 ## Links
 
 - old Apache 1.3 OGo docs w/ mod_ngobjweb: http://www.opengroupware.org/en/install/apache13.html
