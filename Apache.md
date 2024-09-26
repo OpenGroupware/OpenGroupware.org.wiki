@@ -51,12 +51,16 @@ WIP
     <Proxy balancer://mycluster>
         BalancerMember http://localhost:12001
     </Proxy>
-    ProxyPass        /OpenGroupware   balancer://mycluster/OpenGroupware
-    ProxyPassReverse /OpenGroupware   balancer://mycluster/OpenGroupware
-    ProxyPass        /ogo-webui-5     balancer://mycluster/ogo-webui-5
-    ProxyPassReverse /ogo-webui-5     balancer://mycluster/ogo-webui-5
-    ProxyPass        /ogo-webui-5.woa balancer://mycluster/ogo-webui-5.woa
-    ProxyPassReverse /ogo-webui-5.woa balancer://mycluster/ogo-webui-5.woa
+    ProxyPass        /OpenGroupware       balancer://mycluster/OpenGroupware
+    ProxyPassReverse /OpenGroupware       balancer://mycluster/OpenGroupware
+    ProxyPass        /OpenGroupware.woa   balancer://mycluster/OpenGroupware.woa
+    ProxyPassReverse /OpenGroupware.woa   balancer://mycluster/OpenGroupware.woa
+    ProxyPass        /OpenGroupware55.woa balancer://mycluster/OpenGroupware55.woa
+    ProxyPassReverse /OpenGroupware55.woa balancer://mycluster/OpenGroupware55.woa
+    ProxyPass        /ogo-webui-5         balancer://mycluster/ogo-webui-5
+    ProxyPassReverse /ogo-webui-5         balancer://mycluster/ogo-webui-5
+    ProxyPass        /ogo-webui-5.woa     balancer://mycluster/ogo-webui-5.woa
+    ProxyPassReverse /ogo-webui-5.woa     balancer://mycluster/ogo-webui-5.woa
 ```
 
 
