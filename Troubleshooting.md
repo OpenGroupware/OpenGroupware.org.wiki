@@ -74,3 +74,18 @@ GRANT SELECT, UPDATE, USAGE
 GRANT EXECUTE 
    ON ALL FUNCTIONS IN SCHEMA public TO "OGo";
 ```
+
+### OGoContextManager: could not fetch login information
+
+```
+2024-10-02 13:46:06.924 ogo-webui-5.5[73:73] OGoContextManager: could not fetch login information: <PostgreSQL72Exception: 0x55e6b21e1e60> NAME:PostgreSQL72FatalError REASON:fatal pgsql error (channel=<0x55e6b1e0ba20[PostgreSQL72Channel]: connection=<0x55e6b21ddd20[PGConnection]:  connection=0x55e6b21d4350>>): ERROR:  relation "person" does not exist
+LINE 1: SELECT t1.login, t1.is_locked, t1.password FROM  person t1 W...
+                                                         ^
+Oct 02 13:46:07 ogo-webui-5.5 [73]: 192.168.65.1 "GET /OpenGroupware HTTP/1.1" 200 1439/0 0.286 5030 71% 3M - 11
+```
+
+This likely means that the OGo database schema has not been loaded, or loaded into the wrong database. Make sure this works for user OGo, database OGo:
+```
+sql -h localhost OGo OGo
+SELECT * FROM staff;
+```
