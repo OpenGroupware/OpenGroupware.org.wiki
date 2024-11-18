@@ -157,6 +157,52 @@ But since the deployment is most likely to happen on
 Linux, using the Docker setup is probably best.
 
 
+## Importing a Dump and Upgrading an older OGo Database
+
+- needs a little cleanup
+
+Drop the DB if necessary:
+```
+dropdb -h localhost -p 5432 -U postgres OGo
+```
+
+Create the DB and restore the dump:
+```
+createdb -h localhost -p 5432 -U postgres -O OGo OGo
+pg_restore -h localhost -p 5432 -d OGo -U OGo \
+  -v ~/dumps/OpenGroupwareDatabase.pgdump
+```
+
+### Upgrading the Schema
+
+Newer [OGoCore](https://github.com/OpenGroupware/OGoCore) 
+needs some enhancement, backwards compatible.
+It is currently a 2-3 step process.
+
+First there is a smaller update:
+```
+psql -h localhost -p 5432 -U OGo OGo \
+  <~/dev/OGoCore/database/PostgreSQL/pg-update-1.x-to-5.5.psql
+```
+
+Now, depending on your database, you may have to ensure that
+the `company_value` table `email1` attribute has no duplicates
+for person contacts.
+> There was/is a bug in OGo that created such dupes. Not anymore
+> w/ the constraint.
+
+Finally, run the OGoCore update:
+```
+psql -h localhost -p 5432 -U OGo OGo \
+  <~/dev/OGoCore/database/PostgreSQL/pg-update-1.0to5.4.psql
+```
+This has a few dupes w/ the above, but adds more things on
+top.
+A constraint being added will fail if the "email1" attribute
+has dupes. Feel free to ignore or not :-)
+
+
+
 ## Links
 
 - https://hub.docker.com/_/postgres/
