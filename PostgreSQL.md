@@ -210,8 +210,14 @@ default encoding, which also makes sense).
 
 To convert from Latin 1 to UTF-8, use `iconv`:
 ```bash
-for i in *.txt; do iconv -f ISO-8859-1 -t UTF-8 $i > tmpfile; mv -f tmpfile $i ; done
-for i in *.defaults; do iconv -f ISO-8859-1 -t UTF-8 $i > tmpfile; mv -f tmpfile $i ; done
+for i in *.txt; do \
+  iconv -f ISO-8859-1 -t UTF-8 $i > tmpfile; \
+  mv -f tmpfile $i ; \
+done
+for i in *.defaults; do \
+  iconv -f ISO-8859-1 -t UTF-8 $i > tmpfile; \
+  mv -f tmpfile $i ; \
+done
 ```
 
 Also, the new setup uses `CET` instead of `MET` as the
