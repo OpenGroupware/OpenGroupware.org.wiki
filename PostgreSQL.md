@@ -162,12 +162,12 @@ Linux, using the Docker setup is probably best.
 - needs a little cleanup
 
 Drop the DB if necessary:
-```
+```bash
 dropdb -h localhost -p 5432 -U postgres OGo
 ```
 
 Create the DB and restore the dump:
-```
+```bash
 createdb -h localhost -p 5432 -U postgres -O OGo OGo
 pg_restore -h localhost -p 5432 -d OGo -U OGo \
   -v ~/dumps/OpenGroupwareDatabase.pgdump
@@ -180,7 +180,7 @@ needs some enhancement, backwards compatible.
 It is currently a 2-3 step process.
 
 First there is a smaller update:
-```
+```bash
 psql -h localhost -p 5432 -U OGo OGo \
   <~/dev/OGoCore/database/PostgreSQL/pg-update-1.x-to-5.5.psql
 ```
@@ -192,7 +192,7 @@ for person contacts.
 > w/ the constraint.
 
 Finally, run the OGoCore update:
-```
+```bash
 psql -h localhost -p 5432 -U OGo OGo \
   <~/dev/OGoCore/database/PostgreSQL/pg-update-1.0to5.4.psql
 ```
@@ -201,6 +201,29 @@ top.
 A constraint being added will fail if the "email1" attribute
 has dupes. Feel free to ignore or not :-)
 
+### Adjusting Documents
+
+The documents folder in OGo contains notes, documents and
+also defaults. Those are usually in ISO-Latin-1 in existing
+servers, but now have to be in UTF-8 for GNUstep-base (the
+default encoding, which also makes sense).
+
+To convert from Latin 1 to UTF-8, use `iconv`:
+```bash
+for i in *.txt; do iconv -f ISO-8859-1 -t UTF-8 $i > tmpfile; mv -f tmpfile $i ; done
+for i in *.defaults; do iconv -f ISO-8859-1 -t UTF-8 $i > tmpfile; mv -f tmpfile $i ; done
+```
+
+Also, the new setup uses `CET` instead of `MET` as the
+timezone. This has to be patched in the defaults:
+```bash
+for file in *.defaults; do \
+  mv $file $file.org && \
+  sed <${file}.org >$file \
+    's#timezone = MET#timezone = CET#g' && \
+  rm $file.org; \
+done
+```
 
 
 ## Links
