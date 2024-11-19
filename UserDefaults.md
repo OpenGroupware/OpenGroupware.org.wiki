@@ -533,6 +533,26 @@ bundle discovery and manages dependencies between them.
 
 ## OGoScheduler
 
+- `SkyScheduler_defaultAppointmentTypes`
+- `SkyScheduler_customAppointmentTypes`
+
+Custom types:
+```
+SkyScheduler_customAppointmentTypes = (
+  { type = "mycustomtype0"; label = "my label for this type";
+    icon = "myCustomIcon.gif"; }
+);
+```
+
+Custom Attributes:
+```
+  OGoExtendedAptAttributes = (
+    { key = "EMail";    type = 3; },
+    { key = "Color";    },
+    { key = "Billable"; type = 2; },
+  );
+```
+
 ```
 {
   // TODO: a lot of DUPs between this and OGoSchedulerViews!
