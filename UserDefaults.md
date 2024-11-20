@@ -543,6 +543,48 @@ Links are stored in the `obj_link` database table.
 }
 ```
 
+
+## Contacts
+
+Persons and companies ("Enterprises" in the DB) can have 
+*extended attributes* (stored in the `company_value` table), 
+they are stored in those defaults:
+- `SkyPublicExtendedPersonAttributes` (def: email1, email2, email3, job_title, other_title1, other_title2)
+- `SkyPrivateExtendedPersonAttributes` (def: empty)
+- `SkyPublicExtendedEnterpriseAttributes` (def: email2, email3, job_title, other_title1, other_title2)
+- `SkyPrivateExtendedEnterpriseAttributes`
+
+Example (default):
+```plist
+SkyPublicExtendedPersonAttributes = (
+  { key = "email1"; type = 3; }, // email
+  { key = "email2"; type = 3; }, // email
+  { key = "email3"; type = 3; }, // email
+  { key = "job_title"; }, // string
+  { key = "other_title1"; }, // string
+  { key = "other_title2"; } // string
+);
+```
+
+Phone numbers and address types can be configured:
+- `LSAddressType`
+- `LSTeleType`
+
+Examples (default:
+```plist
+LSAddressType = {
+  Enterprise = ( "ship", "bill" );
+  Person = ( "private", "mailing", "location" );
+};
+LSTeleType = {
+  Enterprise = ( "01_tel", "02_tel", "10_fax" );
+  Person = ( "01_tel", "02_tel", "03_tel_funk", "05_tel_private", "10_fax", "15_fax_private" );
+};
+```
+
+- (Snippets Address Defaults)[http://www.opengroupware.org/en/users/docs/snippets/Configurations/Address_Defaults]
+
+
 ## OGoScheduler
 
 - `SkyScheduler_defaultAppointmentTypes`
@@ -556,7 +598,7 @@ SkyScheduler_customAppointmentTypes = (
 );
 ```
 
-Custom Attributes:
+Custom Attributes, same thing like in persons/companies:
 ```
   OGoExtendedAptAttributes = (
     { key = "EMail";    type = 3; },
