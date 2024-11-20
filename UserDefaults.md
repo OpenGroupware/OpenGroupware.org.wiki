@@ -146,6 +146,23 @@ bundle discovery and manages dependencies between them.
 - `WODefaultLanguages`
 
 
+## Links between objects
+
+OGo can store links between arbitrary objects using the `OGoObjectLinkTypeMap`
+default.
+It is a WebUI level map, as it maps a label to an actual OGo `WOComponent`
+class name, e.g. `OGoPersonLinkEditor`.
+
+Example:
+```
+{ CustomerOf = OGoPersonLinkEditor; 
+  Mother = OGoPersonLinkEditor; }
+```
+
+> Note: Those are labels *global* and available on all objects,
+> they cannot be restricted to input types right now.
+
+Links are stored in the `obj_link` database table.
 
 
 ## TODO
@@ -165,11 +182,6 @@ bundle discovery and manages dependencies between them.
   - TODO: check what this does
 - `WOMinimumActiveSessionCount` `0`
   - TODO: check what this does
-- `OGoObjectLinkTypeMap` - a dictionary that maps labels to WOComponent's
-  - e.g.: `{ CustomerOf = OGoPersonLinkEditor; Mother = OGoPersonLinkEditor; }`
-  - in OGo all objects can be linked (a special form of an
-    extended attribute) and those components are used to
-    create the links
 - `ImapLogEnabled` `NO`
 - `MailConfigEnabled` `YES`
   - whether to enable the Postfix(?) config panels
