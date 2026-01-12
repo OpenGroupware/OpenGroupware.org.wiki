@@ -7,7 +7,7 @@ Behörden, Landkreis
 ```
 Two tags: "Behörden" and "Landkreis"
 
-Table:
+Table, object_version doesn't seem to be maintained:
 ```
 \d company_category
                         Table "public.company_category"
