@@ -26,3 +26,9 @@ Keywords:
  keywords.  | character varying(255)
  tags_array | text[] | generated always as (string_to_array(keywords::text, ', '::text)) stored
 ```
+
+### Frontend
+
+The categories can be configured/modified by `root` in his own preferences page.
+
+Looks like editing them recreates all records in the table (new primary keys, db_status inserted).
