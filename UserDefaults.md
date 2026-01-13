@@ -606,6 +606,8 @@ Custom Attributes, same thing like in persons/companies:
 
 - `scheduler_participantRolesEnabled` - `YES`
   - this makes the `SkyAptParticipantsList` component show enhanced participant information, like the ROLE and whether they accepted etc.
+- `apteditor_useattendeeselector` - `NO`
+  - this enables the "role" selection in the event editor (`LSWAppointmentEditor`): required, optional, chair, no attendee.
 
 ```
 {
