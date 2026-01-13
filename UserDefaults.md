@@ -175,9 +175,6 @@ Links are stored in the `obj_link` database table.
   - similar to the `LSAttachmentPath`, just for the news app
 - `WOHttpAllowHost` - array of hosts that are allowed to connect
   - '(shire.in.skyrix.com, groove.in.skyrix.com, 127.0.0.1, localhost, power1 )'
-- `scheduler_participantRolesEnabled` - `YES`
-  - I think this is stuff like `ORGANIZER` vs `ATTENDEE`
-  - TODO: figure out what this affects
 - `OGoMinimumActiveSessionCount` `YES`
   - TODO: check what this does
 - `WOMinimumActiveSessionCount` `0`
@@ -606,6 +603,9 @@ Custom Attributes, same thing like in persons/companies:
     { key = "Billable"; type = 2; },
   );
 ```
+
+- `scheduler_participantRolesEnabled` - `YES`
+  - this makes the `SkyAptParticipantsList` component show enhanced participant information, like the ROLE and whether they accepted etc.
 
 ```
 {
